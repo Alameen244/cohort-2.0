@@ -4,7 +4,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   width: 100%;
   color: whitesmoke;
@@ -12,7 +13,12 @@ html, body {
 
 body {
   background-color: black;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -23,32 +29,46 @@ img {
   width: 100%;
 }
 
-@property --rotate{
- syntax: "<angle>";
- initial-value: 0deg;
- inherits: false;
+@property --rotate {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @keyframes borderRotateAnimation {
-  from{
-    --rotate : 0deg ;
+  from {
+    --rotate: 0deg;
   }
   to {
-    --rotate : 360deg;
+    --rotate: 360deg;
   }
 }
-.box{
-  padding-inline:10px;
-  padding-bottom: 10px;
+.box {
+  padding-inline: 18px;
+  padding-bottom: 20px;
   max-width: 300px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   border-radius: 15px;
-  border:5px solid rgba(0, 0, 0, 0);
+  border: 5px solid rgb(128, 114, 114);
   background:
-  linear-gradient(black) padding-box,
-  conic-gradient(from var(--rotate), black, rgb(255, 0, 123), black) border-box
-   ;
-   animation: borderRotateAnimation 5s infinite;
+    linear-gradient(black) padding-box,
+    conic-gradient(from var(--rotate), black, rgb(255, 0, 123), black)
+      border-box;
+  animation: borderRotateAnimation 2s linear infinite;
+  animation-play-state: paused;
+  border-width: 1px;
+  box-sizing: content-box;
+  box-shadow:  0 0 0px  rgb(255, 0, 123) ;
+  text-shadow: 0 0 0px  rgb(255, 0, 123) ;
+  transition: all 0.3s linear;
+}
+
+.box:hover {
+  animation-play-state: running;
+  border: 5px solid rgba(0, 0, 0, 0);
+  box-shadow:  0 0 50px  rgb(255, 0, 123) ;
+  text-shadow: 0 0 10px  rgb(255, 0, 123) ;
+  color: rgb(255, 0, 123) ;
 }
